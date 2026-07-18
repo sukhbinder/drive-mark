@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#151a20">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Drive Mark">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Drive Mark</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Driving assessment</p>
+          <h1>Drive Mark</h1>
+        </div>
+        <button class="icon-button" id="installButton" type="button" hidden aria-label="Install app" title="Install app">
+          <span aria-hidden="true">+</span>
+        </button>
+      </header>
+
+      <nav class="tabs" aria-label="App views">
+        <button class="tab is-active" type="button" data-view="testView">Test</button>
+        <button class="tab" type="button" data-view="savedView">Saved <span id="savedCount">0</span></button>
+      </nav>
+
+      <main>
+        <section id="testView" class="view is-active" aria-labelledby="testHeading">
+          <div class="summary-panel">
+            <div>
+              <label for="candidateName">Name</label>
+              <input id="candidateName" type="text" autocomplete="name" placeholder="Candidate">
+            </div>
+            <div>
+              <label for="testDate">Date</label>
+              <input id="testDate" type="datetime-local">
+            </div>
+            <div class="totals-grid">
+              <div>
+                <span class="total-label">Driving</span>
+                <strong id="drivingFaultsTotal">0</strong>
+              </div>
+              <div>
+                <span class="total-label">Serious</span>
+                <strong id="seriousTotal">0</strong>
+              </div>
+              <div>
+                <span class="total-label">Dangerous</span>
+                <strong id="dangerousTotal">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-strip" role="group" aria-label="Result">
+            <button type="button" class="result-button" data-result="pass">Pass <span>0</span></button>
+            <button type="button" class="result-button" data-result="fail">Fail <span>0</span></button>
+            <button type="button" class="result-button" data-result="none">None <span>0</span></button>
+          </div>
+
+          <section class="quick-section">
+            <h2 id="testHeading">Quick marks</h2>
+            <div class="quick-grid" id="quickMarks"></div>
+          </section>
+
+          <div id="sections" class="sections"></div>
+
+          <div class="sticky-actions">
+            <button id="undoButton" class="ghost-button" type="button" disabled>Undo</button>
+            <button id="newButton" class="ghost-button" type="button">New</button>
+            <button id="saveButton" class="primary-button" type="button">Save test</button>
+          </div>
+        </section>
+
+        <section id="savedView" class="view" aria-labelledby="savedHeading">
+          <div class="saved-header">
+            <h2 id="savedHeading">Saved tests</h2>
+            <button id="clearSavedButton" class="ghost-button compact" type="button">Clear</button>
+          </div>
+          <div id="savedList" class="saved-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="sectionTemplate">
+      <details class="section-card" open>
+        <summary>
+          <span class="section-title"></span>
+          <span class="section-count">0</span>
+        </summary>
+        <div class="section-body"></div>
+      </details>
+    </template>
+
+    <template id="skillRowTemplate">
+      <div class="skill-row">
+        <button class="fault-button" type="button">
+          <span class="fault-count">0</span>
+          <span class="fault-label"></span>
+        </button>
+        <button class="mark-button serious" type="button">S <span>0</span></button>
+        <button class="mark-button dangerous" type="button">D <span>0</span></button>
+      </div>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
